@@ -58,6 +58,8 @@ Mais duas decisões de projeto:
 | `comparar_v4.py` | Mede v4 e v5 sob o **mesmo** canal simulado |
 | `calibrar.py` | Mede a SNR de cada frequência no **seu** alto-falante e microfone |
 | `batalha_naval.py` | O jogo, em loopback ou por áudio real |
+| `batalha_naval_gui.py` | O mesmo jogo, com a interface pixel art da v4 (tkinter) |
+| `fontes/` | Fontes pixel da interface gráfica, com as licenças |
 | `emissor.py` / `receptor.py` | Gera/toca uma mensagem; escuta e decodifica (guarda `ultima_gravacao.wav`) |
 
 ## Começando
@@ -85,6 +87,39 @@ python emissor.py "Vamos para a praia" --tocar    # PC que emite
 
 `--perfil jogo` (nos **dois** lados) usa temporização curta; o padrão é o
 robusto.
+
+### Interface gráfica
+
+```bash
+python batalha_naval_gui.py
+```
+
+É a janela pixel art da v4, com o modem da v5 por baixo. Funciona do mesmo
+jeito: a janela pergunta o modo (contra a CPU, anfitrião ou convidado), você
+clica no mar inimigo para atirar, e os botões **Repetir tiro**, **Repetir
+resposta** e **Parar de ouvir** cobrem as mensagens perdidas no ar (detalhes no
+[README da v4](../v4/README.md#jogar)). O que muda:
+
+- **Perfil jogo** é uma opção ao abrir a partida. Os dois lados precisam marcar
+  igual.
+- **O espectro** mostra o chirp (canal `C`) e os 16 tons de 5–8 kHz. Na
+  transmissão, os tons que acendem são os da palavra-código embaralhada, não os
+  do hex da mensagem: um `"B3"` toca 12 tons (2 bytes + 4 de paridade), e o
+  terceiro é o dígito 8, em 6600 Hz. Durante o chirp, a varredura corre pelas
+  barras.
+- **O registro** diz quantos bytes o Reed-Solomon consertou em cada mensagem
+  (`ok, RS consertou 2 B`) e, quando uma se perde, por quê (`chirp de início
+  não ouvido`, `dano além da correção`).
+
+No microfone, o painel reconhece um tom pelo destaque na banda de 4,2–8,8 kHz,
+só para mostrar o que está chegando e bloquear o Repetir tiro enquanto uma
+resposta chega. Quem decide se a mensagem chegou é o receptor de sempre
+(`_coletar` e `decodificar`).
+
+A interface foi testada em loopback: uma partida inteira contra a CPU nos dois
+perfis, com ruído de -15 a -22 dB, sem erro. **Por áudio real, entre dois
+PCs, ainda não foi testada.** Para gerar o executável, o `batalha_naval_gui.spec`
+é o mesmo da v4 (`pyinstaller batalha_naval_gui.spec`).
 
 ## Antes de confiar no hardware
 
