@@ -15,8 +15,8 @@ completa é a **v5**, feita para funcionar em sala com ruído — comece por ela
 ## Comece por aqui: [`v5/`](v5/)
 
 ```bash
-git clone https://github.com/aomaaj/Ultrassonic-Transmission.git
-cd Ultrassonic-Transmission
+git clone https://github.com/FelipeHaiashida/ping-batalha-naval.git
+cd ping-batalha-naval
 pip install -r requirements.txt
 cd v5
 python loopback_test.py --rapido  # testes sem hardware nenhum (~30 s)
