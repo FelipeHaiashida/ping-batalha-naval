@@ -1,4 +1,4 @@
-# Ultrassonic Transmission — v5 (resistente a ruído)
+# PING! — v5 (resistente a ruído)
 
 Transmissão de dados por som feita para funcionar **em sala com barulho**. O
 protocolo mudou por inteiro em relação à v4: outra faixa de frequência, outro

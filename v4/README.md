@@ -1,4 +1,4 @@
-# Ultrassonic Transmission — v4 (faixa audível para testes)
+# PING! — v4 (faixa audível para testes)
 
 Mesmo protocolo da v3, com duas mudanças: a faixa de frequência caiu de
 quase-ultrassônica (19–21,5 kHz) para **audível de propósito (1–3,5 kHz)**, e o

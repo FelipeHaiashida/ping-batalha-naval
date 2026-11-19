@@ -1,4 +1,4 @@
-# Ultrassonic Transmission
+# PING! — v2
 
 Transmissão de arquivos por **som quase-ultrassônico**. O emissor transforma um
 arquivo de texto em tons de áudio entre 19 e 21,5 kHz; o receptor escuta pelo

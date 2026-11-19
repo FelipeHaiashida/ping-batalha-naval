@@ -1,4 +1,9 @@
-# Ultrassonic Transmission
+# PING! · Batalha Naval por Som
+
+> O projeto se chamava **Ultrassonic Transmission**. Trocamos o nome porque só
+> as primeiras versões usavam som quase ultrassônico: a v4 toca entre 1 e
+> 3,5 kHz e a v5 entre 5 e 8 kHz, faixas que se ouvem bem. *Ping* é o som do
+> sonar e também o comando que testa uma rede: aqui, sem rede nenhuma.
 
 Transmissão de dados por **som**, sem rede, cabo ou Bluetooth: um lado
 transforma texto (ou um arquivo) em tons de áudio, o outro escuta pelo

@@ -1,4 +1,4 @@
-# Ultrassonic Transmission — v3
+# PING! — v3
 
 Transmissão de dados por **som quase-ultrassônico** (19–21,5 kHz), agora com
 **modo loopback** e um **jogo de Batalha Naval** onde cada jogada trafega pelo ar.
