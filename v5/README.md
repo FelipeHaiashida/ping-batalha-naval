@@ -5,13 +5,16 @@ protocolo mudou por inteiro em relação à v4: outra faixa de frequência, outr
 sincronismo, correção de erros e um receptor que não depende de limiar de
 volume em lugar nenhum.
 
-> **O que foi e o que não foi testado.** Tudo abaixo foi medido em **simulação**
+> **O que foi e o que não foi testado.** Em **hardware real**, a v5 foi jogada
+> entre dois PCs com a interface gráfica (executável gerado a partir de
+> `batalha_naval_gui.spec`) e funcionou perfeitamente (teste de 2026-12-02).
+> Os números de robustez abaixo, porém, foram medidos em **simulação**
 > (`loopback_test.py`, `comparar_v4.py`), usando inclusive o ruído real da sua
 > sala, gravado pelo diagnóstico. A simulação não tem a resposta em frequência
 > do seu alto-falante e do seu microfone, controle automático de ganho nem
-> cancelamento de ruído do sistema. **A v5 ainda não foi testada em hardware
-> real.** O primeiro passo no seu equipamento é `python calibrar.py`
-> ([veja abaixo](#antes-de-confiar-no-hardware)).
+> cancelamento de ruído do sistema, e o teste em hardware não mediu a taxa de
+> acerto em salas barulhentas. Em outro equipamento, o primeiro passo é
+> `python calibrar.py` ([veja abaixo](#antes-de-confiar-no-hardware)).
 
 ## O que a v4 mostrou e o que a v5 muda
 
@@ -117,9 +120,10 @@ resposta chega. Quem decide se a mensagem chegou é o receptor de sempre
 (`_coletar` e `decodificar`).
 
 A interface foi testada em loopback: uma partida inteira contra a CPU nos dois
-perfis, com ruído de -15 a -22 dB, sem erro. **Por áudio real, entre dois
-PCs, ainda não foi testada.** Para gerar o executável, o `batalha_naval_gui.spec`
-é o mesmo da v4 (`pyinstaller batalha_naval_gui.spec`).
+perfis, com ruído de -15 a -22 dB, sem erro. **Por áudio real, entre dois PCs, também
+funcionou** (2026-12-02), usando o executável. Para gerar o executável, o
+`batalha_naval_gui.spec` é o mesmo da v4 (`pyinstaller batalha_naval_gui.spec`,
+dentro de `v5/`); o resultado fica em `dist/`.
 
 ## Antes de confiar no hardware
 
@@ -190,7 +194,9 @@ com 50% de paridade, porque os tons são mais curtos (260 ms por nibble contra
 
 ## Limitações conhecidas
 
-- **Não testada em hardware real** (veja o aviso no topo).
+- **Pouco testada em hardware real:** uma partida entre dois PCs, que funcionou
+  (veja o aviso no topo). Falta medir a taxa de acerto em sala barulhenta, em
+  outros equipamentos e com o `receptor.py`/`emissor.py` avulsos.
 - **Máximo de 170 bytes por transmissão** (limite do Reed-Solomon sobre GF(256);
   ~2,3 min de áudio). Para mais, mande várias transmissões.
 - **Ainda é audível**, e agora mais agudo (5–8 kHz). Não é transmissão discreta.

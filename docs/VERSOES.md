@@ -13,7 +13,7 @@ problema que a anterior mostrou.
 | v2 | `v2/` | 19–21,5 kHz | O mesmo protocolo, revisado e documentado | Histórico |
 | v3 | `v3/` | 19–21,5 kHz | Vira jogo (Batalha Naval) e ganha testes sem hardware | Histórico |
 | v4 | `v4/` | 1–3,5 kHz (audível) | Receptor que funciona com barulho de sala, janela pixel art | **Funcionou entre dois PCs** |
-| v5 | `v5/` | 5–8 kHz (agudo) | Correção de erros e marcadores que acham a mensagem no meio do ruído | Testada só em simulação |
+| v5 | `v5/` | 5–8 kHz (agudo) | Correção de erros e marcadores que acham a mensagem no meio do ruído | **Funcionou entre dois PCs** (2026-12-02) |
 
 Duas ferramentas acompanham as versões:
 
@@ -168,15 +168,18 @@ silêncios menores:
   em cada frequência. Alguns notebooks cortam agudos, e a v5 depende deles.
 - A mesma janela pixel art da v4, adaptada ao modem novo.
 
-**Situação:** só foi testada em **simulação**. Ainda falta uma partida entre dois
-computadores de verdade.
+**Situação:** a resistência ao ruído foi medida em **simulação**. Em hardware, uma
+partida entre dois computadores de verdade, com o executável da janela pixel art,
+funcionou perfeitamente (2026-12-02). Ainda falta medir a taxa de acerto em sala
+barulhenta e em outros equipamentos.
 
 ## Qual usar
 
-- **Para jogar hoje, com som de verdade:** a **v4**. É a versão já comprovada em
-  hardware.
+- **Para jogar hoje, com som de verdade:** a **v5** (recomendada) ou a **v4**.
+  As duas já funcionaram em hardware entre dois PCs. Na v5, use o mesmo perfil
+  dos dois lados.
 - **Para testar numa sala barulhenta:** a **v5**. Rode `python calibrar.py` nas
-  duas máquinas antes e use o mesmo perfil dos dois lados.
+  duas máquinas antes.
 - **Para jogar no celular:** `web/batalha-naval/`, que usa o protocolo da v4.
 - **Para entender por que uma transmissão falhou:** `diagnostico/`, para a v4,
   ou `calibrar.py` e `receptor.py`, para a v5.
